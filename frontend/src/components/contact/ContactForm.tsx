@@ -49,7 +49,7 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-[2rem] border border-gold-500/40 bg-surface p-10 text-center shadow-card">
+      <motion.div role="status" aria-live="polite" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-[2rem] border border-gold-500/40 bg-surface p-10 text-center shadow-card">
         <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.1 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-500">
           <PartyPopper className="h-7 w-7" />
         </motion.span>

@@ -43,6 +43,7 @@ export function MasonryGallery({ items }: { items: Item[] }) {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => setActive(i)}
+            data-cursor="View"
             className={cn(
               "group relative block w-full overflow-hidden rounded-2xl",
               item.span === "tall" ? "aspect-[3/4]" : item.span === "wide" ? "aspect-[3/2]" : "aspect-square"

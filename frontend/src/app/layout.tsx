@@ -4,6 +4,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { Cursor } from "@/components/ui/Cursor";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({
@@ -132,8 +134,16 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full bg-background text-foreground">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-gold-500 focus:px-6 focus:py-3 focus:text-sm focus:font-medium focus:text-forest-900"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>
           <SmoothScroll />
+          <ScrollProgressBar />
+          <Cursor />
           {children}
           <FloatingActions />
         </ThemeProvider>

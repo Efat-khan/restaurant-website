@@ -32,6 +32,7 @@ export function VideoGallery() {
               key={v.title}
               variants={fadeUp}
               onClick={() => setOpen(i)}
+              data-cursor="Play"
               className="group relative aspect-[4/5] overflow-hidden rounded-3xl text-left shadow-soft"
             >
               <Image src={v.poster} alt={v.title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition-transform duration-[900ms] group-hover:scale-110" />

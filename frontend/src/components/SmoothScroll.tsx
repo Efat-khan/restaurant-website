@@ -2,14 +2,19 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-/** Buttery smooth scrolling via Lenis, wired into rAF. */
+/** Buttery smooth scrolling via Lenis, driven by GSAP's ticker so
+ *  ScrollTrigger (pinning, scrubbing) stays perfectly in sync. */
 export function SmoothScroll() {
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (prefersReduced) return;
+
+    gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -18,12 +23,13 @@ export function SmoothScroll() {
       touchMultiplier: 1.6,
     });
 
-    let frame = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
     };
-    frame = requestAnimationFrame(raf);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     // Anchor links → smooth scroll through Lenis.
     const onClick = (e: MouseEvent) => {
@@ -42,8 +48,9 @@ export function SmoothScroll() {
     document.addEventListener("click", onClick);
 
     return () => {
-      cancelAnimationFrame(frame);
+      gsap.ticker.remove(tick);
       document.removeEventListener("click", onClick);
+      ScrollTrigger.getAll().forEach((t) => t.kill());
       lenis.destroy();
     };
   }, []);

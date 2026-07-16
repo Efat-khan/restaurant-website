@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
+import { CinematicJourney } from "@/components/home/CinematicJourney";
 import { Introduction } from "@/components/home/Introduction";
 import { WhyReverie } from "@/components/home/WhyReverie";
 import { FeaturedRooms } from "@/components/home/FeaturedRooms";
@@ -20,8 +21,9 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
+        <CinematicJourney />
         <Introduction />
         <WhyReverie />
         <FeaturedRooms />

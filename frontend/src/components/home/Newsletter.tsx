@@ -55,6 +55,7 @@ export function Newsletter() {
             <motion.button
               type="submit"
               whileTap={{ scale: 0.97 }}
+              aria-live="polite"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-4 text-sm font-medium text-forest-900 transition hover:bg-gold-400"
             >
               {sent ? <><Check className="h-4 w-4" /> Subscribed</> : <>Subscribe <Send className="h-4 w-4" /></>}

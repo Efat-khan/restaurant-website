@@ -26,7 +26,7 @@ export function FooterNewsletter() {
         aria-label="Email address"
         className="min-w-0 flex-1 rounded-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-sand-100/40 outline-none transition focus:border-gold-400"
       />
-      <button type="submit" aria-label="Subscribe" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold-500 text-forest-900 transition hover:bg-gold-400">
+      <button type="submit" aria-label={sent ? "Subscribed" : "Subscribe"} aria-live="polite" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold-500 text-forest-900 transition hover:bg-gold-400">
         {sent ? <Check className="h-4 w-4" /> : <Send className="h-4 w-4" />}
       </button>
     </form>

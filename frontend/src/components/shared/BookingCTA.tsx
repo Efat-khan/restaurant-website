@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { blurUp, fadeUp, stagger, viewportOnce } from "@/lib/motion";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 interface Props {
   image: string;
@@ -54,13 +55,17 @@ export function BookingCTA({
           </motion.p>
         )}
         <motion.div variants={fadeUp} className="mt-9 flex flex-wrap justify-center gap-4">
-          <Link href={primary.href} className="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-9 py-4 text-sm font-medium text-forest-900 shadow-gold transition hover:-translate-y-0.5 hover:bg-gold-400">
-            {primary.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-          {secondary && (
-            <Link href={secondary.href} className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/5 px-8 py-4 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/15">
-              {secondary.label}
+          <Magnetic>
+            <Link href={primary.href} data-cursor="Book" className="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-9 py-4 text-sm font-medium text-forest-900 shadow-gold transition hover:-translate-y-0.5 hover:bg-gold-400">
+              {primary.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
+          </Magnetic>
+          {secondary && (
+            <Magnetic>
+              <Link href={secondary.href} className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/5 px-8 py-4 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/15">
+                {secondary.label}
+              </Link>
+            </Magnetic>
           )}
         </motion.div>
       </motion.div>

@@ -368,7 +368,7 @@ function Line({ label, value }: { label: string; value: string }) {
 
 function Confirmation({ form, room, nights, total, reference }: { form: { name: string; email: string; arrival: string }; room: { name: string }; nights: number; total: number; reference: string }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-2xl text-center">
+    <motion.div role="status" aria-live="polite" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-2xl text-center">
       <motion.span
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}

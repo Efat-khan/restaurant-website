@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { ArrowRight, Leaf, ChevronDown } from "lucide-react";
 import { HERO_IMAGE } from "@/lib/data";
 import { BookingWidget } from "./BookingWidget";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 const LEAVES = [
   { left: "8%", top: "18%", size: 26, delay: 0, dur: 9 },
@@ -101,19 +102,24 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="mt-9 flex flex-wrap items-center gap-4"
         >
-          <Link
-            href="/booking"
-            className="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-9 py-4 text-sm font-medium text-forest-900 shadow-gold transition hover:-translate-y-0.5 hover:bg-gold-400"
-          >
-            Book Your Stay
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-          <Link
-            href="/experiences"
-            className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/5 px-8 py-4 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/15"
-          >
-            Explore Resort
-          </Link>
+          <Magnetic>
+            <Link
+              href="/booking"
+              data-cursor="Book"
+              className="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-9 py-4 text-sm font-medium text-forest-900 shadow-gold transition hover:-translate-y-0.5 hover:bg-gold-400"
+            >
+              Book Your Stay
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Magnetic>
+          <Magnetic>
+            <Link
+              href="/experiences"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/5 px-8 py-4 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/15"
+            >
+              Explore Resort
+            </Link>
+          </Magnetic>
         </motion.div>
       </motion.div>
 

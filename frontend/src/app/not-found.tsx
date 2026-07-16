@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="vignette relative flex min-h-[100svh] items-center justify-center overflow-hidden">
+      <main id="main-content" className="vignette relative flex min-h-[100svh] items-center justify-center overflow-hidden">
         <Image
           src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=2000&q=80"
           alt=""

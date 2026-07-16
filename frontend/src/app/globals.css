@@ -145,6 +145,14 @@ body {
   color: #16261c;
 }
 
+/* Global focus-visible safety net — every interactive element gets a
+   visible indicator even if it doesn't define its own focus styling. */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* ---- Utility helpers ------------------------------------------------- */
 .text-balance {
   text-wrap: balance;

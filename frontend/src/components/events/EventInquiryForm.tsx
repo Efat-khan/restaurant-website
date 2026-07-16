@@ -45,7 +45,7 @@ export function EventInquiryForm({
 
   if (sent) {
     return (
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-[1.75rem] border border-gold-500/40 bg-surface p-10 text-center shadow-card">
+      <motion.div role="status" aria-live="polite" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-[1.75rem] border border-gold-500/40 bg-surface p-10 text-center shadow-card">
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-500"><PartyPopper className="h-7 w-7" /></span>
         <h3 className="mt-6 font-display text-2xl font-semibold text-foreground">Enquiry received</h3>
         <p className="mx-auto mt-3 max-w-md text-muted">{successNote}</p>

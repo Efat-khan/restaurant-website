@@ -11,6 +11,7 @@ import { ROOMS } from "@/lib/data";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 function ThemeToggle() {
   const { theme, toggle } = useTheme();
@@ -115,6 +116,7 @@ export function Navbar() {
                 >
                   <Link
                     href={link.href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-gold-500",
                       active && "text-gold-500"
@@ -166,6 +168,7 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-gold-500",
                     active && "text-gold-500"
@@ -180,9 +183,11 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <ThemeToggle />
-          <ButtonLink href="/booking" variant="gold" size="sm" className="hidden sm:inline-flex">
-            Book Now
-          </ButtonLink>
+          <Magnetic strength={14}>
+            <ButtonLink href="/booking" variant="gold" size="sm" className="hidden sm:inline-flex" data-cursor="Book">
+              Book Now
+            </ButtonLink>
+          </Magnetic>
           <button
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"

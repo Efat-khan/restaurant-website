@@ -14,7 +14,7 @@ export function RoomCard({ room }: { room: Room }) {
       variants={fadeUp}
       className="group scroll-mt-28 overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-card"
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <Link href={`/rooms/${room.slug}`} data-cursor="Explore" className="relative block aspect-[4/3] overflow-hidden">
         <Image
           src={room.image}
           alt={`${room.name} — ${room.bungalow}`}
@@ -30,7 +30,7 @@ export function RoomCard({ room }: { room: Room }) {
           ৳{room.price.toLocaleString()}
           <span className="font-normal"> /night</span>
         </span>
-      </div>
+      </Link>
 
       <div className="p-6">
         <h3 className="font-display text-xl font-semibold text-foreground">{room.name}</h3>
@@ -44,7 +44,7 @@ export function RoomCard({ room }: { room: Room }) {
 
         <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
           <Link
-            href={`/rooms#${room.slug}`}
+            href={`/rooms/${room.slug}`}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition hover:text-gold-600"
           >
             View Details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
