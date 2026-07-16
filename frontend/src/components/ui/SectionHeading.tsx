@@ -1,65 +1,77 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeUp, viewportOnce } from "@/lib/motion";
-import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
+import { fadeUp, stagger, viewportOnce } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
 interface Props {
-  eyebrow?: string;
-  title: string;
+  kicker?: string;
+  title: ReactNode;
+  description?: ReactNode;
   align?: "left" | "center";
-  withControls?: boolean;
   className?: string;
+  invert?: boolean;
 }
 
 export function SectionHeading({
-  eyebrow,
+  kicker,
   title,
+  description,
   align = "center",
-  withControls = false,
-  className = "",
+  className,
+  invert = false,
 }: Props) {
-  const centered = align === "center" && !withControls;
-
   return (
-    <div
-      className={`flex flex-col gap-4 sm:flex-row sm:items-end ${
-        withControls ? "sm:justify-between" : centered ? "sm:justify-center" : ""
-      } ${className}`}
-    >
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        className={centered ? "text-center" : ""}
-      >
-        {eyebrow && (
-          <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-widest text-brand-500">
-            {eyebrow}
-          </span>
-        )}
-        <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink text-balance sm:text-4xl">
-          {title}
-        </h2>
-      </motion.div>
-
-      {withControls && (
-        <div className="flex items-center gap-3">
-          <button
-            aria-label="Previous"
-            className="grid h-11 w-11 place-items-center rounded-full border border-brand-200 bg-white text-ink-soft transition hover:border-brand-400 hover:text-brand-600"
-          >
-            <ArrowLeftIcon className="h-5 w-5" />
-          </button>
-          <button
-            aria-label="Next"
-            className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 text-white transition hover:bg-brand-600"
-          >
-            <ArrowRightIcon className="h-5 w-5" />
-          </button>
-        </div>
+    <motion.div
+      variants={stagger(0.12)}
+      initial="hidden"
+      whileInView="show"
+      viewport={viewportOnce}
+      className={cn(
+        "max-w-2xl",
+        align === "center" ? "mx-auto text-center" : "text-left",
+        className
       )}
-    </div>
+    >
+      {kicker && (
+        <motion.p
+          variants={fadeUp}
+          className={cn(
+            "kicker mb-4 flex items-center gap-3",
+            align === "center" && "justify-center",
+            invert ? "text-gold-300" : "text-gold-600"
+          )}
+        >
+          <span
+            className={cn(
+              "h-px w-8",
+              invert ? "bg-gold-300/60" : "bg-gold-500/60"
+            )}
+          />
+          {kicker}
+        </motion.p>
+      )}
+      <motion.h2
+        variants={fadeUp}
+        className={cn(
+          "font-display text-3xl font-semibold leading-[1.12] tracking-tight text-balance sm:text-4xl lg:text-[2.9rem]",
+          invert ? "text-white" : "text-foreground"
+        )}
+      >
+        {title}
+      </motion.h2>
+      {description && (
+        <motion.p
+          variants={fadeUp}
+          className={cn(
+            "mt-5 text-base leading-relaxed text-pretty sm:text-lg",
+            invert ? "text-white/75" : "text-muted"
+          )}
+        >
+          {description}
+        </motion.p>
+      )}
+    </motion.div>
   );
 }

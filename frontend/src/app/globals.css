@@ -1,44 +1,133 @@
 @import "tailwindcss";
 
+/* Dark mode driven by [data-theme="dark"] on <html> (set by ThemeProvider). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
-  /* Brand palette — warm amber/gold from the Bites design */
-  --color-brand-50: #fef8ec;
-  --color-brand-100: #fdeecb;
-  --color-brand-200: #fbdd94;
-  --color-brand-300: #f9c85c;
-  --color-brand-400: #f6b53a;
-  --color-brand-500: #f0a500;
-  --color-brand-600: #d68a02;
-  --color-brand-700: #b16906;
-  --color-brand-800: #90530d;
-  --color-brand-900: #76450f;
+  /* ---- Fixed brand scales -------------------------------------------- */
+  /* Deep forest green — primary */
+  --color-forest-50: #eef4ef;
+  --color-forest-100: #d3e3d7;
+  --color-forest-200: #a7c6af;
+  --color-forest-300: #6f9d7d;
+  --color-forest-400: #427a56;
+  --color-forest-500: #245c3c;
+  --color-forest-600: #17472d;
+  --color-forest-700: #103621;
+  --color-forest-800: #0b2818;
+  --color-forest-900: #071a10;
+  --color-forest-950: #04120a;
 
-  /* Warm neutrals */
-  --color-cream: #fdf7ee;
-  --color-cream-deep: #fbeedd;
-  --color-ink: #201b13;
-  --color-ink-soft: #4b4438;
-  --color-muted: #8c8477;
+  /* Emerald — secondary */
+  --color-emerald-50: #eafaf1;
+  --color-emerald-100: #c9f2da;
+  --color-emerald-200: #96e3ba;
+  --color-emerald-300: #5fce97;
+  --color-emerald-400: #34b077;
+  --color-emerald-500: #1f8f5d;
+  --color-emerald-600: #157049;
+  --color-emerald-700: #12583b;
+  --color-emerald-800: #114630;
+  --color-emerald-900: #0d3928;
 
-  /* Accents */
-  --color-leaf: #6aa84f;
+  /* Luxury gold — accent */
+  --color-gold-50: #faf5e9;
+  --color-gold-100: #f3e7c6;
+  --color-gold-200: #e8d09b;
+  --color-gold-300: #dcb96f;
+  --color-gold-400: #d0a552;
+  --color-gold-500: #c8a35a;
+  --color-gold-600: #b0863c;
+  --color-gold-700: #8f6a2f;
+  --color-gold-800: #6f522a;
+  --color-gold-900: #5b4325;
 
-  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* Warm sand / beige neutrals */
+  --color-sand-50: #faf7f0;
+  --color-sand-100: #f4eede;
+  --color-sand-200: #ece2cd;
+  --color-sand-300: #ddceb0;
+  --color-sand-400: #c7b58f;
+  --color-sand-500: #ab9670;
+
+  /* ---- Theme-aware semantic tokens (mapped from CSS vars below) ------- */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border-color);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+
+  /* ---- Fonts --------------------------------------------------------- */
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-soft: 0 20px 45px -25px rgba(120, 80, 10, 0.35);
-  --shadow-card: 0 24px 50px -30px rgba(90, 60, 10, 0.45);
+  /* ---- Shadows ------------------------------------------------------- */
+  --shadow-soft: 0 24px 60px -30px rgba(7, 26, 16, 0.45);
+  --shadow-card: 0 34px 80px -40px rgba(7, 26, 16, 0.55);
+  --shadow-gold: 0 20px 50px -24px rgba(200, 163, 90, 0.5);
 
+  /* ---- Radii --------------------------------------------------------- */
   --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Light theme (default) */
 :root {
-  --background: #ffffff;
-  --foreground: var(--color-ink);
+  --background: #f7f3ea;
+  --surface: #ffffff;
+  --surface-2: #f1ead9;
+  --foreground: #16261c;
+  --muted: #5f6b60;
+  --border-color: rgba(23, 71, 45, 0.12);
+  --primary: #17472d;
+  --accent: #b0863c;
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --nav-scrolled: rgba(247, 243, 234, 0.82);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --background: #071a10;
+  --surface: #0b2818;
+  --surface-2: #103621;
+  --foreground: #eef4ef;
+  --muted: #9db3a4;
+  --border-color: rgba(215, 236, 223, 0.12);
+  --primary: #5fce97;
+  --accent: #dcb96f;
+
+  --glass-bg: rgba(11, 40, 24, 0.55);
+  --glass-border: rgba(215, 236, 223, 0.12);
+  --nav-scrolled: rgba(7, 26, 16, 0.72);
+}
+
+* {
+  border-color: var(--border-color);
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Lenis smooth scroll — disable native smooth so JS drives it */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -46,36 +135,129 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.5s var(--ease-lux), color 0.5s var(--ease-lux);
 }
 
-/* Utility helpers */
+::selection {
+  background: var(--color-gold-300);
+  color: #16261c;
+}
+
+/* ---- Utility helpers ------------------------------------------------- */
 .text-balance {
   text-wrap: balance;
 }
-
-.gradient-cream {
-  background: linear-gradient(180deg, #fdf7ee 0%, #ffffff 100%);
+.text-pretty {
+  text-wrap: pretty;
 }
 
-/* Custom scrollbar for a polished feel */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Glassmorphism card */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+}
+
+/* Eyebrow / kicker label */
+.kicker {
+  font-family: var(--font-sans);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(100deg, #dcb96f 0%, #c8a35a 40%, #b0863c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin gold rule */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-400), transparent);
+}
+
+/* Section vertical rhythm */
+.section {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+/* Grain / vignette overlay for cinematic imagery */
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 15%, transparent 40%, rgba(4, 18, 10, 0.55) 100%);
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 11px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-cream);
+  background: var(--surface-2);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-brand-300);
+  background: var(--color-forest-400);
   border-radius: 9999px;
-  border: 2px solid var(--color-cream);
+  border: 3px solid var(--surface-2);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-brand-400);
+  background: var(--color-forest-500);
 }
 
-/* Respect reduced motion */
+/* Marquee for logos / attractions */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+/* Slow floating drift for hero leaves */
+@keyframes drift {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); }
+  50% { transform: translateY(-24px) translateX(14px) rotate(12deg); }
+  100% { transform: translateY(0) translateX(0) rotate(0deg); }
+}
+
+/* Ken-burns for hero image */
+@keyframes kenburns {
+  0% { transform: scale(1.08) translate(0, 0); }
+  100% { transform: scale(1.2) translate(-1.5%, -1.5%); }
+}
+.animate-kenburns {
+  animation: kenburns 22s ease-out forwards;
+}
+
+/* Scroll-down indicator */
+@keyframes scrollpulse {
+  0%, 100% { opacity: 0; transform: translateY(-6px); }
+  50% { opacity: 1; transform: translateY(6px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  .animate-kenburns,
+  .animate-marquee { animation: none !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }

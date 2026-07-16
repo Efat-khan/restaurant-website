@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Reverie Resort — Luxury Eco Resort Website
 
-## Getting Started
+A cinematic, production-ready marketing site for **Reverie Resort**, a nature-based
+luxury eco-tourism destination in Gazipur, Bangladesh (one hour from Dhaka).
 
-First, run the development server:
+> _Escape Into Nature. Experience Luxury._
+
+## Tech stack
+
+- **Next.js (App Router)** + **React 19** + **TypeScript**
+- **Tailwind CSS v4** — bespoke forest / emerald / gold design system with light & dark themes
+- **Framer Motion** — scroll reveals, parallax, carousels, counters
+- **Lenis** — buttery smooth scrolling
+- **lucide-react** — iconography
+- **next/image** (via a resilient `SmartImage` wrapper), Playfair Display + Inter fonts
+- SEO: Metadata API, Open Graph, Twitter cards, JSON-LD (Resort + FAQ), `sitemap.xml`, `robots.txt`
+
+## Pages
+
+Home · Rooms · Dining · Experiences · Packages · Gallery · About · Contact · Booking ·
+Blog (Journal) · FAQ · Privacy · Terms · custom 404
+
+The homepage is a 15-section cinematic journey: hero with floating booking widget,
+storytelling intro, "Why Reverie", featured rooms, immersive experiences, dining preview,
+packages, masonry gallery with lightbox, video gallery, animated statistics, testimonial
+carousel, Instagram grid, newsletter, interactive location map and a final call to action.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Notes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Imagery** is served from Unsplash's CDN. Every image degrades gracefully to an elegant
+  forest→gold gradient (`SmartImage`) if a URL is ever unavailable — no broken-image icons.
+- **Theme** preference is persisted in `localStorage` and applied before paint (no flash).
+- All content lives in `src/lib/data.ts` and `src/lib/site.ts`, so copy and pricing are easy
+  to update in one place.

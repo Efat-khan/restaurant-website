@@ -1,35 +1,43 @@
-import { getContent } from "@/lib/api";
-import { AboutService } from "@/components/AboutService";
-import { Chefs } from "@/components/Chefs";
-import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
-import { MenuPack } from "@/components/MenuPack";
-import { MobileApp } from "@/components/MobileApp";
-import { Navbar } from "@/components/Navbar";
-import { PopularDishes } from "@/components/PopularDishes";
-import { ReservationCTA } from "@/components/ReservationCTA";
-import { ReservationProvider } from "@/components/ReservationProvider";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { Testimonials } from "@/components/Testimonials";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { Hero } from "@/components/home/Hero";
+import { Introduction } from "@/components/home/Introduction";
+import { WhyReverie } from "@/components/home/WhyReverie";
+import { FeaturedRooms } from "@/components/home/FeaturedRooms";
+import { Experiences } from "@/components/home/Experiences";
+import { DiningPreview } from "@/components/home/DiningPreview";
+import { PackagesPreview } from "@/components/home/PackagesPreview";
+import { GallerySection } from "@/components/home/GallerySection";
+import { VideoGallery } from "@/components/home/VideoGallery";
+import { Stats } from "@/components/home/Stats";
+import { Testimonials } from "@/components/home/Testimonials";
+import { InstagramGrid } from "@/components/home/InstagramGrid";
+import { Newsletter } from "@/components/home/Newsletter";
+import { LocationSection } from "@/components/home/LocationSection";
+import { FinalCTA } from "@/components/home/FinalCTA";
 
-export default async function Home() {
-  const content = await getContent();
-
+export default function Home() {
   return (
-    <ReservationProvider>
-      <ScrollProgress />
+    <>
       <Navbar />
       <main>
         <Hero />
-        <PopularDishes dishes={content.popular_dishes} />
-        <AboutService features={content.features} />
-        <MenuPack categories={content.categories} />
-        <ReservationCTA />
-        <Testimonials items={content.testimonials} />
-        <Chefs chefs={content.chefs} />
-        <MobileApp />
+        <Introduction />
+        <WhyReverie />
+        <FeaturedRooms />
+        <Experiences />
+        <DiningPreview />
+        <PackagesPreview />
+        <GallerySection />
+        <VideoGallery />
+        <Stats />
+        <Testimonials />
+        <InstagramGrid />
+        <Newsletter />
+        <LocationSection />
+        <FinalCTA />
       </main>
       <Footer />
-    </ReservationProvider>
+    </>
   );
 }

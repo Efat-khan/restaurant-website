@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import type { ElementType, ReactNode } from "react";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
 interface RevealProps {
@@ -9,18 +9,20 @@ interface RevealProps {
   variants?: Variants;
   className?: string;
   delay?: number;
-  as?: "div" | "section" | "li" | "span";
+  as?: ElementType;
 }
 
-/** Scroll-triggered reveal wrapper used across the page. */
+/** Scroll-triggered reveal wrapper used across every section. */
 export function Reveal({
   children,
   variants = fadeUp,
   className,
   delay = 0,
+  as = "div",
 }: RevealProps) {
+  const MotionTag = motion(as as ElementType) as ElementType;
   return (
-    <motion.div
+    <MotionTag
       className={className}
       variants={variants}
       initial="hidden"
@@ -29,6 +31,6 @@ export function Reveal({
       transition={delay ? { delay } : undefined}
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }
