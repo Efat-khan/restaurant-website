@@ -71,10 +71,10 @@ export function RoomsGrid() {
                   Book This Room <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
-                  href="/contact"
+                  href={`/rooms/${room.slug}`}
                   className="inline-flex items-center gap-2 rounded-full border border-gold-500/50 px-7 py-3.5 text-sm font-medium text-foreground transition hover:bg-gold-500/10"
                 >
-                  Enquire
+                  View Details
                 </Link>
               </motion.div>
             </div>

@@ -3,8 +3,8 @@
 import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Check, Clock, UtensilsCrossed } from "lucide-react";
-import type { Package } from "@/lib/data";
+import { Check, Clock, UtensilsCrossed, Home, Users } from "lucide-react";
+import { type Package, PACKAGE_DETAILS } from "@/lib/data";
 import { fadeUp } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -53,13 +53,20 @@ export function PackageCard({ pkg }: { pkg: Package }) {
           <span>{pkg.food}</span>
         </div>
 
-        <ul className="mt-5 flex-1 space-y-2.5">
+        <ul className="mt-5 space-y-2.5">
           {pkg.activities.map((a) => (
             <li key={a} className="flex items-center gap-2.5 text-sm text-muted">
               <Check className="h-4 w-4 shrink-0 text-emerald-500" /> {a}
             </li>
           ))}
         </ul>
+
+        {PACKAGE_DETAILS[pkg.slug] && (
+          <div className="mt-5 flex flex-1 flex-wrap items-end gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted">
+            <span className="inline-flex items-center gap-1.5"><Home className="h-3.5 w-3.5 text-gold-600" /> {PACKAGE_DETAILS[pkg.slug].accommodation}</span>
+            <span className="inline-flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-gold-600" /> {PACKAGE_DETAILS[pkg.slug].maxGuests}</span>
+          </div>
+        )}
 
         <Link
           href={`/booking?package=${pkg.slug}`}

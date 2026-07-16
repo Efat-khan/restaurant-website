@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { FloatingActions } from "@/components/layout/FloatingActions";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({
@@ -134,6 +135,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SmoothScroll />
           {children}
+          <FloatingActions />
         </ThemeProvider>
       </body>
     </html>

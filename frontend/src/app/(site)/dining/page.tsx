@@ -1,24 +1,34 @@
 import type { Metadata } from "next";
 import Image from "@/components/ui/SmartImage";
+import { Sprout, Leaf, Sun } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { ButtonLink } from "@/components/ui/Button";
-import { DINING } from "@/lib/data";
+import { MasonryGallery } from "@/components/gallery/MasonryGallery";
+import { BookingCTA } from "@/components/shared/BookingCTA";
+import { DiningExperiences } from "@/components/dining/DiningExperiences";
+import { SignatureDishes } from "@/components/dining/SignatureDishes";
+import { DINING, FOOD_CATEGORIES, GALLERY } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Dining",
+  title: "Dining — Taste Nature's Finest",
   description:
-    "Farm-to-table dining at Reverie Resort — outdoor and indoor settings, BBQ nights and garden-fresh meals grown across our five-acre estate in Gazipur.",
+    "Farm-to-table dining at Reverie Resort. Fresh local ingredients, organic vegetables and seasonal menus across garden, pond-side, indoor and BBQ settings in Gazipur.",
   alternates: { canonical: "/dining" },
+  openGraph: {
+    title: "Dining at Reverie Resort — Taste Nature's Finest",
+    description: "Fresh ingredients, authentic flavours, unforgettable dining experiences.",
+    images: [DINING[2].image],
+  },
 };
 
-const MENU = [
-  { time: "Breakfast", hours: "7:00 – 10:30", note: "Seasonal fruit, farm eggs, fresh bread & local honey" },
-  { time: "Lunch", hours: "12:30 – 15:00", note: "Garden salads, grilled fish & slow-cooked curries" },
-  { time: "Hi-Tea", hours: "16:30 – 18:00", note: "Homemade pastries, samosas & estate-grown tea" },
-  { time: "Dinner", hours: "19:30 – 22:30", note: "Open-flame BBQ, biryani & candlelit pond-side tables" },
+const STORY = [
+  { icon: Sprout, title: "Farm to Table", text: "Fruit, herbs and vegetables picked from our own gardens each morning." },
+  { icon: Leaf, title: "Organic & Local", text: "Sourced from the estate and neighbouring farms — never further than it needs to be." },
+  { icon: Sun, title: "Seasonal Menus", text: "The menu follows the land, changing with what each season ripens." },
 ];
+
+const restaurantShots = GALLERY.filter((g) => g.category === "Dining");
 
 export default function DiningPage() {
   return (
@@ -26,60 +36,91 @@ export default function DiningPage() {
       <PageHero
         crumb="Dining"
         kicker="The Table"
-        title={<>Grown a few steps <span className="italic text-gold-gradient">from your plate</span></>}
-        description="Our kitchen begins in the garden. Every meal is a small ceremony — under the stars or beside the water."
+        title={<>Taste Nature's <span className="italic text-gold-gradient">Finest</span></>}
+        description="Fresh ingredients, authentic flavours and unforgettable dining experiences — grown a few steps from your plate."
         image={DINING[2].image}
       />
 
-      {/* Settings grid */}
+      {/* Story */}
       <section className="section bg-background">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:gap-20 lg:px-8">
+          <Reveal>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-card">
+              <Image src={DINING[4].image} alt="Garden-fresh plated lunch" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            </div>
+          </Reveal>
+          <div>
+            <SectionHeading
+              align="left"
+              kicker="Our Kitchen"
+              title={<>Dining as part of <span className="italic text-gold-gradient">the escape</span></>}
+              className="max-w-xl"
+            />
+            <p className="mt-5 max-w-md leading-relaxed text-muted">
+              At Reverie, a meal is never an afterthought — it's part of the journey. Our kitchen begins
+              in the garden, where organic vegetables and fresh fruits are picked at their ripest. What
+              lands on your plate was, that morning, still growing in the soil.
+            </p>
+            <div className="mt-8 space-y-5">
+              {STORY.map(({ icon: Ic, title, text }) => (
+                <div key={title} className="flex gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-forest-600/10 text-forest-500 dark:text-forest-300"><Ic className="h-5 w-5" /></span>
+                  <span>
+                    <span className="block font-display text-lg font-semibold text-foreground">{title}</span>
+                    <span className="block text-sm text-muted">{text}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dining experiences */}
+      <DiningExperiences />
+
+      {/* Food categories */}
+      <section className="section bg-background">
+        <div className="mx-auto max-w-4xl px-5 text-center lg:px-8">
           <SectionHeading
-            kicker="Where You'll Dine"
-            title={<>Six ways to <span className="italic text-gold-gradient">savour the day</span></>}
+            kicker="On the Menu"
+            title={<>Flavours from <span className="italic text-gold-gradient">near & far</span></>}
+            description="From traditional Bengali classics to continental favourites — there's something for every craving."
           />
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {DINING.map((d) => (
-              <Reveal key={d.title}>
-                <article className="group relative aspect-[4/5] overflow-hidden rounded-3xl shadow-soft">
-                  <Image src={d.image} alt={d.title} fill sizes="(max-width:1024px) 50vw, 33vw" className="object-cover transition-transform duration-[900ms] group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-6">
-                    <h3 className="font-display text-2xl font-semibold text-white">{d.title}</h3>
-                    <p className="mt-2 text-sm text-white/80">{d.description}</p>
-                  </div>
-                </article>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {FOOD_CATEGORIES.map((c) => (
+              <Reveal key={c}>
+                <span className="rounded-full border border-border bg-surface px-5 py-2.5 text-sm text-foreground/85 transition hover:border-gold-500/50 hover:text-gold-600">{c}</span>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Daily rhythm */}
-      <section className="section bg-surface-2">
-        <div className="mx-auto max-w-4xl px-5 lg:px-8">
+      {/* Signature dishes */}
+      <SignatureDishes />
+
+      {/* Restaurant gallery */}
+      <section className="section bg-background">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
-            kicker="A Day at the Table"
-            title={<>From sunrise <span className="italic text-gold-gradient">to lantern light</span></>}
+            kicker="The Restaurant"
+            title={<>A feast for <span className="italic text-gold-gradient">the eyes</span></>}
           />
-          <div className="mt-12 divide-y divide-border rounded-[1.75rem] border border-border bg-surface">
-            {MENU.map((m) => (
-              <Reveal key={m.time}>
-                <div className="flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-display text-xl font-semibold text-foreground">{m.time}</span>
-                    <span className="text-sm text-gold-600">{m.hours}</span>
-                  </div>
-                  <p className="max-w-md text-sm text-muted sm:text-right">{m.note}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <ButtonLink href="/booking" variant="gold">Reserve a Table</ButtonLink>
+          <div className="mt-14">
+            <MasonryGallery items={restaurantShots.length >= 4 ? restaurantShots : GALLERY.slice(0, 6)} />
           </div>
         </div>
       </section>
+
+      <BookingCTA
+        image={DINING[5].image}
+        kicker="Reserve"
+        title={<>A table is <span className="italic text-gold-gradient">waiting</span></>}
+        description="Join us for a farm breakfast, a garden lunch or a candlelit dinner beside the pond."
+        primary={{ label: "Reserve a Table", href: "/booking" }}
+        secondary={{ label: "View Experiences", href: "/experiences" }}
+      />
     </>
   );
 }
