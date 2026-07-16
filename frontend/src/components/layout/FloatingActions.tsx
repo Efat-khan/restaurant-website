@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowUp, CalendarCheck } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { ArrowUp, CalendarCheck, X, BedDouble, HeartHandshake, Briefcase, Phone, Navigation } from "lucide-react";
+import { SITE, whatsappLink } from "@/lib/site";
 
 function WhatsAppGlyph({ className }: { className?: string }) {
   return (
@@ -15,8 +15,17 @@ function WhatsAppGlyph({ className }: { className?: string }) {
   );
 }
 
+const QUICK_ACTIONS = [
+  { label: "Book a Room", href: whatsappLink("Hi Reverie, I'd like to book a room."), Icon: BedDouble },
+  { label: "Wedding Inquiry", href: whatsappLink("Hi Reverie, I'd like to enquire about a wedding."), Icon: HeartHandshake },
+  { label: "Corporate Inquiry", href: whatsappLink("Hi Reverie, I'd like to enquire about a corporate retreat."), Icon: Briefcase },
+  { label: "Call Reception", href: `tel:${SITE.phones[0].replace(/\s/g, "")}`, Icon: Phone },
+  { label: "Directions", href: SITE.mapLink, Icon: Navigation },
+];
+
 export function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 640);
@@ -25,14 +34,9 @@ export function FloatingActions() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const wa = `https://wa.me/${SITE.phones[0].replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-    "Hello Reverie Resort, I'd like to know more about a stay."
-  )}`;
-
   return (
     <>
-      {/* Right rail: WhatsApp + Back to top */}
-      <div className="fixed bottom-24 right-5 z-40 flex flex-col items-center gap-3 sm:bottom-5">
+      <div className="fixed bottom-24 right-5 z-40 flex flex-col items-end gap-3 sm:bottom-5">
         <AnimatePresence>
           {showTop && (
             <motion.button
@@ -48,24 +52,52 @@ export function FloatingActions() {
           )}
         </AnimatePresence>
 
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
+        {/* Quick actions popover */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.95 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="w-60 overflow-hidden rounded-3xl border border-border bg-surface p-2 shadow-card"
+            >
+              <p className="px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-muted">Quick contact</p>
+              {QUICK_ACTIONS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-foreground transition hover:bg-gold-500/10 hover:text-gold-600"
+                >
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-forest-600/10 text-gold-600"><Icon className="h-4 w-4" /></span>
+                  {label}
+                </a>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <button
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close quick contact" : "Open WhatsApp quick contact"}
+          aria-expanded={open}
           className="group relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-card transition hover:scale-105"
         >
-          <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366]/40" />
-          <WhatsAppGlyph className="relative h-7 w-7" />
-        </a>
+          {!open && <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366]/40" />}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span key={open ? "x" : "w"} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }} className="relative">
+              {open ? <X className="h-6 w-6" /> : <WhatsAppGlyph className="h-7 w-7" />}
+            </motion.span>
+          </AnimatePresence>
+        </button>
       </div>
 
       {/* Mobile sticky Book Now bar */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/90 p-3 backdrop-blur-md sm:hidden">
-        <Link
-          href="/booking"
-          className="flex items-center justify-center gap-2 rounded-full bg-gold-500 py-3.5 text-sm font-medium text-forest-900"
-        >
+        <Link href="/booking" className="flex items-center justify-center gap-2 rounded-full bg-gold-500 py-3.5 text-sm font-medium text-forest-900">
           <CalendarCheck className="h-4 w-4" /> Book Your Stay
         </Link>
       </div>

@@ -5,6 +5,7 @@ import {
   ShieldCheck, Sunrise, Sun, Sunset, Moon, CalendarClock,
   Recycle, Gem, Wheat, Bird, Wind, Award, ThumbsUp, Lightbulb, Crown,
   ChefHat, MonitorPlay, Sparkles, Music, ClipboardList, Sprout, Star,
+  Clock, Navigation, Milestone, Car, Smartphone, Bus,
   type LucideIcon,
 } from "lucide-react";
 
@@ -15,6 +16,7 @@ const MAP: Record<string, LucideIcon> = {
   ShieldCheck, Sunrise, Sun, Sunset, Moon, CalendarClock,
   Recycle, Gem, Wheat, Bird, Wind, Award, ThumbsUp, Lightbulb, Crown,
   ChefHat, MonitorPlay, Sparkles, Music, ClipboardList, Sprout, Star,
+  Clock, Navigation, Milestone, Car, Smartphone, Bus,
 };
 
 export function Icon({ name, className }: { name: string; className?: string }) {

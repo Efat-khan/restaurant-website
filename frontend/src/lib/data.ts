@@ -665,3 +665,47 @@ export const CORPORATE_STORIES: { company: string; person: string; role: string;
   { company: "Nexus Digital", person: "Sabrina Chowdhury", role: "People Ops", quote: "One hour from the office, a world away from the noise. Our annual planning has never been this productive.", avatar: img("1544005313-94ddf0286df2", 200) },
   { company: "Orbit Group", person: "Kamrul Islam", role: "Operations Director", quote: "From the conference hall to the bonfire, everything was seamless. We've already booked next quarter.", avatar: img("1500648767791-00dcc994a43e", 200) },
 ];
+
+/* ================================================================ CONTACT */
+export const NEARBY_INFO: { label: string; value: string; icon: string }[] = [
+  { label: "Distance from Dhaka", value: "Approximately 1 hour", icon: "Clock" },
+  { label: "From Gazipur Chowrasta", value: "Approximately 6 km", icon: "Navigation" },
+  { label: "Nearest Highway", value: "Dhaka–Mymensingh Highway", icon: "Milestone" },
+  { label: "Parking", value: "Free, available on-site", icon: "ParkingSquare" },
+];
+
+export const TRAVEL_METHODS: { title: string; description: string; time: string; icon: string }[] = [
+  { title: "Private Car", description: "The easiest route — drive via the Dhaka–Mymensingh Highway to Salna, then follow signs to the resort.", time: "~1 hour", icon: "Car" },
+  { title: "Ride Sharing", description: "Uber and Pathao serve the route from Dhaka. We can share a pin to guide your driver.", time: "~1 hour", icon: "Smartphone" },
+  { title: "By Bus", description: "Take any Gazipur/Mymensingh-bound bus to Salna, then a short local ride to the estate.", time: "~1.5 hours", icon: "Bus" },
+  { title: "Corporate Transport", description: "Travelling as a team? We'll help arrange coaches and group transfers from your office.", time: "On request", icon: "Users" },
+];
+
+export const ITINERARY: { period: string; time: string; icon: string; items: string[] }[] = [
+  { period: "Morning", time: "8 AM – 12 PM", icon: "Sunrise", items: ["Leave Dhaka", "Breakfast on the road", "Arrive & check in", "Welcome drink"] },
+  { period: "Afternoon", time: "12 PM – 5 PM", icon: "Sun", items: ["Garden lunch", "Guided nature walk", "Fishing by the pond", "Photography tour"] },
+  { period: "Evening", time: "5 PM – 8 PM", icon: "Sunset", items: ["Sunset by the water", "BBQ preparation", "Bonfire & music", "Hi-tea"] },
+  { period: "Night", time: "8 PM – late", icon: "Moon", items: ["Open-flame dinner", "Retire to your bungalow", "Stargazing", "Deep, quiet rest"] },
+];
+
+export const CONTACT_ATTRACTIONS: { name: string; description: string; distance: string; time: string; image: string; link: string }[] = [
+  { name: "Bhawal National Park", description: "An ancient sal forest laced with walking trails — nature, wildlife and endless photography.", distance: "10 km", time: "~15 min", image: img("1441974231531-c6227db76b6e"), link: "https://www.google.com/maps/search/?api=1&query=Bhawal+National+Park" },
+  { name: "Bhawal Rajbari", description: "A historic royal palace and cultural landmark — a striking heritage photography destination.", distance: "12 km", time: "~20 min", image: img("1564507592333-c60657eea523"), link: "https://www.google.com/maps/search/?api=1&query=Bhawal+Rajbari" },
+  { name: "Gazipur Recreation Centers", description: "Family attractions and outdoor activities that make a perfect weekend add-on.", distance: "15 km", time: "~25 min", image: img("1502086223501-7ea6ecd79368"), link: "https://www.google.com/maps/search/?api=1&query=Gazipur+recreation+center" },
+];
+
+export const SOCIAL_CARDS: { platform: string; handle: string; followers: string; latest: string; icon: string; href: string; color: string }[] = [
+  { platform: "Facebook", handle: "@reverieresort", followers: "24.5k followers", latest: "Weekend availability now open", icon: "facebook", href: "https://facebook.com", color: "#1877F2" },
+  { platform: "Instagram", handle: "@reverieresort", followers: "38.2k followers", latest: "Golden hour by the pond 🌅", icon: "instagram", href: "https://instagram.com", color: "#E4405F" },
+  { platform: "YouTube", handle: "Reverie Resort", followers: "9.1k subscribers", latest: "A morning at Reverie — film", icon: "youtube", href: "https://youtube.com", color: "#FF0000" },
+  { platform: "WhatsApp", handle: "+88 01705 566335", followers: "Instant replies", latest: "Message us to plan your stay", icon: "whatsapp", href: "#whatsapp", color: "#25D366" },
+];
+
+export const CONTACT_FAQS = [
+  { q: "How far is the resort from Dhaka?", a: "About a one-hour drive via the Dhaka–Mymensingh Highway to Salna, Gazipur." },
+  { q: "Do you provide parking?", a: "Yes — free, secure on-site parking is available for all guests." },
+  { q: "Is Wi-Fi available?", a: "Complimentary Wi-Fi covers all bungalows and common areas." },
+  { q: "Can I organise a wedding here?", a: "Absolutely. We host open-air weddings and celebrations of every size — see our Weddings page." },
+  { q: "Do you offer corporate packages?", a: "Yes, from half-day offsites to residential retreats. Visit our Corporate Retreats page." },
+  { q: "Can I book online?", a: "Yes — our booking page lets you reserve in a few effortless steps, with no prepayment." },
+];
