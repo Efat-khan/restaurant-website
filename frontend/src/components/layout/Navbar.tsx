@@ -132,23 +132,29 @@ export function Navbar() {
                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                         className="absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-4"
                       >
-                        <div className="glass grid grid-cols-2 gap-2 rounded-3xl p-4 shadow-card" style={{ background: "var(--nav-scrolled)" }}>
-                          {ROOMS.map((room) => (
-                            <Link
-                              key={room.slug}
-                              href={`/rooms#${room.slug}`}
-                              className="group flex gap-3 rounded-2xl p-2.5 transition hover:bg-gold-500/10"
-                            >
-                              <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
-                                <Image src={room.image} alt="" fill sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
-                              </span>
-                              <span className="min-w-0">
-                                <span className="block truncate text-sm font-semibold text-foreground">{room.name}</span>
-                                <span className="block truncate text-xs text-muted">{room.bungalow}</span>
-                                <span className="mt-0.5 block text-xs font-medium text-gold-600">৳{room.price.toLocaleString()}+</span>
-                              </span>
-                            </Link>
-                          ))}
+                        <div className="glass rounded-3xl p-4 shadow-card" style={{ background: "var(--nav-scrolled)" }}>
+                          <div className="grid grid-cols-2 gap-2">
+                            {ROOMS.map((room) => (
+                              <Link
+                                key={room.slug}
+                                href={`/rooms/${room.slug}`}
+                                className="group flex gap-3 rounded-2xl p-2.5 transition hover:bg-gold-500/10"
+                              >
+                                <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
+                                  <Image src={room.image} alt="" fill sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                                </span>
+                                <span className="min-w-0">
+                                  <span className="block truncate text-sm font-semibold text-foreground">{room.name}</span>
+                                  <span className="block truncate text-xs text-muted">{room.bungalow}</span>
+                                  <span className="mt-0.5 block text-xs font-medium text-gold-600">৳{room.price.toLocaleString()}+</span>
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                          <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border/60 pt-2">
+                            <Link href="/weddings" className="rounded-2xl px-3 py-2.5 text-sm font-medium text-foreground transition hover:bg-gold-500/10 hover:text-gold-600">Weddings & Events →</Link>
+                            <Link href="/corporate" className="rounded-2xl px-3 py-2.5 text-sm font-medium text-foreground transition hover:bg-gold-500/10 hover:text-gold-600">Corporate Retreats →</Link>
+                          </div>
                         </div>
                       </motion.div>
                     )}
@@ -215,7 +221,7 @@ export function Navbar() {
                 </button>
               </div>
               <ul className="mt-8 flex flex-col gap-1">
-                {NAV_LINKS.map((link, i) => (
+                {[...NAV_LINKS, { label: "Weddings & Events", href: "/weddings" }, { label: "Corporate Retreats", href: "/corporate" }].map((link, i) => (
                   <motion.li
                     key={link.href}
                     initial={{ opacity: 0, x: 20 }}

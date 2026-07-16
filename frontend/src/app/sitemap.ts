@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const routes = [
     "", "rooms", "dining", "experiences", "packages", "gallery",
-    "about", "contact", "booking", "blog", "faq", "privacy", "terms",
+    "about", "weddings", "corporate", "contact", "booking", "blog", "faq", "privacy", "terms",
   ];
   const base: MetadataRoute.Sitemap = routes.map((path) => ({
     url: `${SITE.url}/${path}`.replace(/\/$/, ""),

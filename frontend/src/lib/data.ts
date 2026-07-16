@@ -527,3 +527,141 @@ export const SPECIAL_OFFERS: { title: string; detail: string; badge: string; ico
   { title: "Wedding Discount", detail: "Complimentary bridal suite with full-estate wedding bookings.", badge: "Gift", icon: "HeartHandshake" },
   { title: "Early Bird Discount", detail: "Book 30 days ahead and save 15% on any package.", badge: "-15%", icon: "CalendarClock" },
 ];
+
+/* ================================================================== ABOUT */
+export const MISSION_VISION = {
+  mission: "To offer unforgettable luxury experiences while protecting nature and championing sustainable, responsible tourism.",
+  vision: "To become Bangladesh's most admired eco-tourism destination — a place the whole country is proud of.",
+};
+
+export const CORE_VALUES: { title: string; icon: string }[] = [
+  { title: "Nature", icon: "Leaf" },
+  { title: "Hospitality", icon: "HeartHandshake" },
+  { title: "Luxury", icon: "Sparkles" },
+  { title: "Comfort", icon: "BedDouble" },
+  { title: "Sustainability", icon: "Recycle" },
+  { title: "Community", icon: "Users" },
+  { title: "Authenticity", icon: "Gem" },
+];
+
+export const ECO_PHILOSOPHY: { title: string; description: string; icon: string }[] = [
+  { title: "Environmental Responsibility", description: "Every decision we make begins with a single question: is it kind to the land?", icon: "Leaf" },
+  { title: "Green Landscape", description: "Five acres kept deliberately wild — greenery you can breathe in, not just look at.", icon: "TreePine" },
+  { title: "Respect for Nature", description: "We build around the trees, never through them. The forest was here first.", icon: "Sprout" },
+  { title: "Sustainable Tourism", description: "Low-impact stays that give back more to the land than they take.", icon: "Recycle" },
+  { title: "Local Agriculture", description: "Our gardens and neighbouring farms feed the kitchen and support the community.", icon: "Wheat" },
+  { title: "Tree Preservation", description: "Mature trees are protected, celebrated and left to shade generations to come.", icon: "TreePine" },
+  { title: "Natural Biodiversity", description: "Birds, fish, pollinators and wildflowers — a living, thriving ecosystem.", icon: "Bird" },
+  { title: "Peaceful Atmosphere", description: "Quiet is a luxury we protect fiercely, for you and for the wild around you.", icon: "Wind" },
+];
+
+export const ABOUT_REASONS: string[] = [
+  "Luxury Accommodation", "Natural Beauty", "Peaceful Environment", "Corporate Friendly",
+  "Wedding Destination", "Family Friendly", "Premium Dining", "Outdoor Experiences",
+  "Camping", "Photography", "BBQ", "Conference Facilities", "Fishing", "Children Activities",
+];
+
+export const TIMELINE: { year: string; title: string; description: string }[] = [
+  { year: "2016", title: "The Vision", description: "A dream to bring the calm of the wild within reach of Dhaka takes root over five acres in Salna." },
+  { year: "2017", title: "Planning", description: "Landscape architects and naturalists map the estate — building around the forest, never through it." },
+  { year: "2018", title: "Construction", description: "The first bungalows rise, crafted from natural materials that belong to the land." },
+  { year: "2019", title: "Opening", description: "Reverie welcomes its first guests — and its first weekend of birdsong-woken mornings." },
+  { year: "2022", title: "Expansion", description: "New bungalows, a conference hall and the pond-side building extend the estate's embrace." },
+  { year: "2026", title: "Future Development", description: "A wellness spa, expanded gardens and deeper sustainability commitments are on the horizon." },
+];
+
+export const TEAM: { name: string; role: string; avatar: string }[] = [
+  { name: "Md. Hridoy", role: "Founder & Visionary", avatar: img("1500648767791-00dcc994a43e", 400) },
+  { name: "Farhan Kabir", role: "General Manager", avatar: img("1507003211169-0a1dd7228f2d", 400) },
+  { name: "Nabila Rahman", role: "Head of Hospitality", avatar: img("1544005313-94ddf0286df2", 400) },
+  { name: "Chef Anwar", role: "Executive Chef", avatar: img("1577219491135-ce391730fb2c", 400) },
+  { name: "Rifat Hasan", role: "Events & Weddings Lead", avatar: img("1519085360753-af0119f7cbe7", 400) },
+  { name: "Tania Akter", role: "Guest Relations", avatar: img("1438761681033-6461ffad8d80", 400) },
+];
+
+export const AWARDS: { title: string; year: string; body: string; icon: string }[] = [
+  { title: "Guest Choice", year: "2025", body: "Rated among the highest-loved retreats by verified guests.", icon: "Star" },
+  { title: "Eco Tourism", year: "2024", body: "Recognised for sustainable, low-impact hospitality.", icon: "Leaf" },
+  { title: "Hospitality Excellence", year: "2025", body: "Celebrated for warmth and attention to detail.", icon: "Award" },
+  { title: "Customer Satisfaction", year: "2026", body: "Consistently top-rated for the guest experience.", icon: "ThumbsUp" },
+];
+
+/* =============================================================== WEDDINGS */
+export const WEDDING_OCCASIONS: string[] = [
+  "Wedding Ceremony", "Reception", "Engagement", "Mehendi", "Haldi",
+  "Anniversary", "Birthday", "Family Gathering", "Reunion", "Photography",
+];
+
+export const WEDDING_EXPERIENCES: { title: string; description: string; image: string }[] = [
+  { title: "Garden Wedding", description: "Vows exchanged among flower beds beneath an open sky.", image: img("1519741497674-611481863552") },
+  { title: "Pond-side Ceremony", description: "Still water mirroring the two of you and the setting sun.", image: img("1466978913421-dad2ebd01d17") },
+  { title: "Outdoor Reception", description: "Lantern-lit tables and dancing under the stars.", image: img("1519225421980-715cb0215aed") },
+  { title: "Private Celebration", description: "The whole estate, yours alone, for the day that matters most.", image: img("1465495976277-4387d4b0b4c6") },
+  { title: "Photography Session", description: "Golden light and endless green for photographs you'll treasure.", image: img("1511285560929-80b456fea0bc") },
+  { title: "Pre-Wedding Shoot", description: "Forest, garden and water — a natural studio in every direction.", image: img("1583939003579-730e3918a45a") },
+];
+
+export const WEDDING_SERVICES: { title: string; icon: string }[] = [
+  { title: "Decoration", icon: "Sparkles" }, { title: "Lighting", icon: "Lightbulb" },
+  { title: "Wedding Stage", icon: "Crown" }, { title: "Sound System", icon: "Music" },
+  { title: "Photography Space", icon: "Camera" }, { title: "Dining", icon: "UtensilsCrossed" },
+  { title: "Catering", icon: "ChefHat" }, { title: "Accommodation", icon: "BedDouble" },
+  { title: "Guest Parking", icon: "ParkingSquare" }, { title: "Bridal Room", icon: "Gem" },
+  { title: "Wedding Coordinator", icon: "ClipboardList" },
+];
+
+export interface EventPackage {
+  slug: string;
+  name: string;
+  price: number;
+  guests: string;
+  duration: string;
+  highlight: string;
+  features: string[];
+  featured?: boolean;
+}
+
+export const WEDDING_PACKAGES: EventPackage[] = [
+  { slug: "silver", name: "Silver", price: 150000, guests: "Up to 150 guests", duration: "6 hours", highlight: "An elegant garden celebration.", features: ["Garden ceremony space", "Basic floral décor", "Buffet dinner", "2 guest rooms", "Photography area", "Guest parking"] },
+  { slug: "gold", name: "Gold", price: 300000, guests: "Up to 300 guests", duration: "10 hours", highlight: "The full estate, beautifully styled.", features: ["Ceremony + reception", "Premium décor & lighting", "Multi-course banquet", "Bridal suite + 5 rooms", "Stage & sound system", "Wedding coordinator"], featured: true },
+  { slug: "platinum", name: "Platinum", price: 550000, guests: "Up to 500 guests", duration: "Full day", highlight: "An unforgettable, no-detail-spared affair.", features: ["Exclusive full-estate use", "Bespoke design & staging", "Curated fine-dining menu", "Bridal suite + 12 rooms", "Drone & photography team", "Dedicated event manager"] },
+];
+
+export const WEDDING_STORIES: { names: string; date: string; quote: string; avatar: string }[] = [
+  { names: "Sadia & Rifat", date: "Married Dec 2025", quote: "We said our vows beneath the trees with the pond mirroring the sky. Every guest is still talking about it — utterly magical.", avatar: img("1519085360753-af0119f7cbe7", 200) },
+  { names: "Ayesha & Tanvir", date: "Married Feb 2026", quote: "The team turned our vision into something more beautiful than we imagined. The garden at dusk was pure poetry.", avatar: img("1438761681033-6461ffad8d80", 200) },
+  { names: "Maria & Sabbir", date: "Married Nov 2025", quote: "A wedding in nature, without giving up an ounce of luxury. Our families felt cared for at every moment.", avatar: img("1544005313-94ddf0286df2", 200) },
+];
+
+/* ============================================================== CORPORATE */
+export const CORPORATE_SERVICES: { title: string; icon: string }[] = [
+  { title: "Conference Hall", icon: "Presentation" }, { title: "Meeting Rooms", icon: "Users" },
+  { title: "Projector", icon: "MonitorPlay" }, { title: "Sound System", icon: "Music" },
+  { title: "High-speed Wi-Fi", icon: "Wifi" }, { title: "Outdoor Team Building", icon: "Tent" },
+  { title: "Corporate Dining", icon: "UtensilsCrossed" }, { title: "Workshop Area", icon: "Presentation" },
+  { title: "Private Meeting Rooms", icon: "Briefcase" }, { title: "Training Facilities", icon: "ClipboardList" },
+];
+
+export const CORPORATE_PACKAGES: EventPackage[] = [
+  { slug: "half-day", name: "Half-Day", price: 1500, guests: "Per person", duration: "4 hours", highlight: "A focused morning or afternoon offsite.", features: ["Meeting space", "Projector & sound", "Two tea breaks", "Working lunch", "Garden access"] },
+  { slug: "full-day", name: "Full-Day", price: 2500, guests: "Per person", duration: "8 hours", highlight: "A complete day away from the office.", features: ["AV-ready hall", "Breakout spaces", "Buffet lunch & hi-tea", "Team-building session", "Dedicated host"], featured: true },
+  { slug: "residential", name: "Residential Retreat", price: 4500, guests: "Per person", duration: "1 night · 2 days", highlight: "Reset overnight, surrounded by forest.", features: ["Overnight accommodation", "All meals + BBQ night", "Full conference facilities", "Bonfire & activities", "Sunrise nature walk"] },
+  { slug: "executive", name: "Executive Retreat", price: 7500, guests: "Per person", duration: "2 nights · 3 days", highlight: "For leadership teams that need space to think.", features: ["Premium bungalow stay", "Private meeting rooms", "Curated dining", "Facilitated workshops", "Wellness & activities"] },
+];
+
+export const TEAM_BUILDING: { title: string; image: string }[] = [
+  { title: "Camping", image: img("1504280390367-361c6d9f38f4") },
+  { title: "BBQ", image: img("1544025162-d76694265947") },
+  { title: "Nature Walk", image: img("1441974231531-c6227db76b6e") },
+  { title: "Outdoor Games", image: img("1552664730-d307ca884978") },
+  { title: "Photography", image: img("1452587925148-ce544e77e70d") },
+  { title: "Fishing", image: img("1445264718234-a623be589d37") },
+  { title: "Cycling", image: img("1571068316344-75bc76f77890") },
+  { title: "Bonfire", image: img("1475619691385-b39e5f6a52a5") },
+];
+
+export const CORPORATE_STORIES: { company: string; person: string; role: string; quote: string; avatar: string }[] = [
+  { company: "BrightPath Ltd.", person: "Tanvir Ahmed", role: "HR Lead", quote: "Our team left recharged and genuinely connected. The facilities were flawless and the setting did half the work for us.", avatar: img("1507003211169-0a1dd7228f2d", 200) },
+  { company: "Nexus Digital", person: "Sabrina Chowdhury", role: "People Ops", quote: "One hour from the office, a world away from the noise. Our annual planning has never been this productive.", avatar: img("1544005313-94ddf0286df2", 200) },
+  { company: "Orbit Group", person: "Kamrul Islam", role: "Operations Director", quote: "From the conference hall to the bonfire, everything was seamless. We've already booked next quarter.", avatar: img("1500648767791-00dcc994a43e", 200) },
+];

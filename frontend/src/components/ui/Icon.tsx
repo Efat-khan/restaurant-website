@@ -3,6 +3,8 @@ import {
   Users, Flame, Presentation, Tent, Camera, Fish,
   Wifi, ParkingSquare, UtensilsCrossed, ConciergeBell, Flower2, Zap,
   ShieldCheck, Sunrise, Sun, Sunset, Moon, CalendarClock,
+  Recycle, Gem, Wheat, Bird, Wind, Award, ThumbsUp, Lightbulb, Crown,
+  ChefHat, MonitorPlay, Sparkles, Music, ClipboardList, Sprout, Star,
   type LucideIcon,
 } from "lucide-react";
 
@@ -11,6 +13,8 @@ const MAP: Record<string, LucideIcon> = {
   Users, Flame, Presentation, Tent, Camera, Fish,
   Wifi, ParkingSquare, UtensilsCrossed, ConciergeBell, Flower2, Zap,
   ShieldCheck, Sunrise, Sun, Sunset, Moon, CalendarClock,
+  Recycle, Gem, Wheat, Bird, Wind, Award, ThumbsUp, Lightbulb, Crown,
+  ChefHat, MonitorPlay, Sparkles, Music, ClipboardList, Sprout, Star,
 };
 
 export function Icon({ name, className }: { name: string; className?: string }) {

@@ -23,7 +23,15 @@ export const SITE = {
     facebook: "https://facebook.com",
     youtube: "https://youtube.com",
   },
+  developer: {
+    show: true, // toggle the footer credit for production deployments
+    name: "Efat Khan",
+    url: "https://efat-khan.vercel.app",
+  },
 } as const;
+
+export const whatsappLink = (message = "Hello Reverie Resort, I'd like to know more.") =>
+  `https://wa.me/${SITE.phones[0].replace(/[^0-9]/g, "")}?text=${encodeURIComponent(message)}`;
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
